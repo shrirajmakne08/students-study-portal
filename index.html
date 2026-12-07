@@ -3,129 +3,79 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>StudyHub | Student Study Portal</title>
+  <meta name="description" content="StudyHub HSC Notes Library for Maharashtra State Board Class 11 and 12 Science PCM.">
+  <title>StudyHub | HSC Notes Library</title>
   <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
 </head>
 <body>
-  <aside class="sidebar">
-    <a href="#" class="brand"><span class="brand-icon">S</span> StudyHub</a>
-    <p class="menu-label">MENU</p>
-    <a href="#dashboard" class="nav-link active">▦ &nbsp; Dashboard</a>
-    <a href="#materials" class="nav-link">▤ &nbsp; Study Materials</a>
-    <a href="#planner" class="nav-link">✓ &nbsp; Study Planner</a>
-    <div class="sidebar-bottom">
-      <div class="mini-avatar">S</div>
-      <div><strong>Student</strong><small>Keep learning!</small></div>
-    </div>
-  </aside>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">S</span><span>Study<span class="brand-accent">Hub</span><small>LEARN • GROW • SUCCEED</small></span></a>
+      <div class="side-label">MENU</div>
+      <a class="nav-link active" href="#dashboard">▦ <span>Dashboard</span></a>
+      <a class="nav-link" href="#library">▤ <span>Study Materials</span></a>
+      <a class="nav-link" href="#planner">✓ <span>Study Planner</span></a>
+      <div class="sidebar-bottom"><div class="mini-avatar">S</div><div><b>Student</b><small>Keep learning!</small></div></div>
+    </aside>
 
-  <main class="main-content" id="dashboard">
-    <header class="topbar">
-      <div>
-        <p class="eyebrow">YOUR LEARNING SPACE</p>
-        <h1>Student Dashboard</h1>
-      </div>
-      <div class="date-chip" id="today">Welcome back!</div>
-    </header>
+    <main class="main-content">
+      <header class="topbar">
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+        <div><span class="eyebrow">YOUR LEARNING SPACE</span><h1>Student Dashboard</h1></div>
+        <span class="top-chip">Maharashtra HSC • Science PCM</span>
+      </header>
 
-    <section class="hero">
-      <div class="hero-content">
-        <span class="hero-tag">✦ LEARN. GROW. SUCCEED.</span>
-        <h2>Your goals are<br>closer than you think.</h2>
-        <p>Organize your studies, explore your subjects and make every day count.</p>
-        <a class="hero-button" href="#materials">Explore Materials ↗</a>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="art-circle"></div>
-        <div class="book book-back"></div>
-        <div class="book book-front">S<br><span>STUDY</span></div>
-        <div class="art-star">✦</div>
-      </div>
-    </section>
-
-    <section class="stats-grid">
-      <article class="stat-card">
-        <div class="stat-icon purple">▤</div>
-        <p>Total Subjects</p>
-        <h3 id="subjectCount">6</h3>
-        <small>Available to explore</small>
-      </article>
-      <article class="stat-card">
-        <div class="stat-icon blue">✓</div>
-        <p>Completed Tasks</p>
-        <h3 id="completedCount">0</h3>
-        <small>Your study progress</small>
-      </article>
-      <article class="stat-card">
-        <div class="stat-icon orange">◷</div>
-        <p>Pending Tasks</p>
-        <h3 id="pendingCount">0</h3>
-        <small>Keep moving forward</small>
-      </article>
-    </section>
-
-    <section class="section" id="materials">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">YOUR LIBRARY</p>
-          <h2>Study Materials</h2>
+      <section class="hero" id="dashboard">
+        <div class="hero-copy">
+          <span class="eyebrow light">✦ LEARN. GROW. SUCCEED.</span>
+          <h2>Your goals are<br><span>closer than you think.</span></h2>
+          <p>Explore chapter-wise notes, revise key concepts and make every study session count.</p>
+          <a class="primary-btn" href="#library">Explore Notes <span>↗</span></a>
         </div>
-        <span class="result-count" id="resultCount">6 subjects</span>
-      </div>
+        <div class="hero-art"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="book-stack"><span>∑</span><span>π</span><span>⚛</span></div><div class="art-caption">YOUR NEXT CHAPTER STARTS HERE</div></div>
+      </section>
 
-      <div class="search-box">
-        <span>⌕</span>
-        <input id="searchInput" type="search"
-          placeholder="Search subjects or topics..."
-          aria-label="Search study materials">
-      </div>
+      <section class="stats-grid">
+        <article class="stat-card"><div class="stat-icon purple">▤</div><div><small>SUBJECTS</small><strong>3</strong><p>Physics • Chemistry • Maths</p></div></article>
+        <article class="stat-card"><div class="stat-icon blue">⌂</div><div><small>CLASSES</small><strong>11 & 12</strong><p>HSC Science stream</p></div></article>
+        <article class="stat-card"><div class="stat-icon pink">✦</div><div><small>NOTES LIBRARY</small><strong id="chapterCount">—</strong><p>Chapter learning guides</p></div></article>
+      </section>
 
-      <div class="filter-row" id="filterRow">
-        <button class="filter active" data-filter="All">All Subjects</button>
-        <button class="filter" data-filter="Science">Science</button>
-        <button class="filter" data-filter="Technology">Technology</button>
-        <button class="filter" data-filter="Mathematics">Mathematics</button>
-      </div>
-
-      <div class="subjects-grid" id="subjectsGrid"></div>
-      <p class="empty-state" id="emptyState" hidden>
-        No subjects found. Try another search.
-      </p>
-    </section>
-
-    <section class="section planner-section" id="planner">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">STAY ON TRACK</p>
-          <h2>My Study Planner</h2>
+      <section class="section" id="library">
+        <div class="section-heading"><div><span class="eyebrow">YOUR LIBRARY</span><h2>Study Materials</h2><p class="muted">Choose your class, subject and chapter to start learning.</p></div><span class="library-tag">HSC • PCM</span></div>
+        <div class="filters">
+          <label class="select-wrap"><span>CLASS</span><select id="classFilter"><option value="11">Class 11</option><option value="12">Class 12</option></select></label>
+          <label class="select-wrap"><span>SUBJECT</span><select id="subjectFilter"><option value="Physics">Physics</option><option value="Chemistry">Chemistry</option><option value="Mathematics">Mathematics</option></select></label>
+          <label class="search-wrap"><span>SEARCH</span><input id="searchInput" type="search" placeholder="Search chapter or topic..."></label>
         </div>
-        <span class="progress-label" id="progressLabel">0% completed</span>
-      </div>
+        <div class="subject-tabs" id="subjectTabs">
+          <button class="subject-tab active" data-subject="Physics">⚛ Physics</button>
+          <button class="subject-tab" data-subject="Chemistry">◈ Chemistry</button>
+          <button class="subject-tab" data-subject="Mathematics">∑ Mathematics</button>
+        </div>
+        <div class="chapter-grid" id="chapterGrid"></div>
+        <p class="source-note">Notes are concise original revision guides aligned to common Maharashtra State Board HSC topics. Always use your current Balbharati textbook and teacher's syllabus as the final reference.</p>
+      </section>
 
-      <div class="progress-track">
-        <div class="progress-fill" id="progressFill"></div>
-      </div>
+      <section class="section planner-section" id="planner">
+        <div class="section-heading"><div><span class="eyebrow">STAY ON TRACK</span><h2>My Study Planner</h2><p class="muted">Create a small daily target and tick it off when complete.</p></div></div>
+        <form class="task-form" id="taskForm"><input id="taskInput" type="text" placeholder="Add a study task..." maxlength="100" required><button class="primary-btn" type="submit">+ Add Task</button></form>
+        <div id="taskList" class="task-list"><p class="empty-state">No tasks yet. Add your first study task!</p></div>
+      </section>
+      <footer>© 2026 StudyHub · Made for curious minds ✦ <span>HSC Notes Library</span></footer>
+    </main>
+  </div>
 
-      <form id="taskForm" class="task-form">
-        <input id="taskInput" type="text"
-          placeholder="Add a study task..." maxlength="120" required>
-        <button type="submit">+ Add Task</button>
-      </form>
-      <div class="task-list" id="taskList"></div>
-      <p class="empty-state" id="taskEmpty">No tasks yet. Add your first study task!</p>
+  <div class="modal-backdrop" id="noteModal" aria-hidden="true">
+    <section class="note-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+      <span class="eyebrow" id="modalMeta">CLASS 11 • PHYSICS</span>
+      <h2 id="modalTitle">Chapter title</h2>
+      <div id="modalContent" class="note-content"></div>
+      <div class="modal-actions"><button class="secondary-btn" id="printNote">Print / Save as PDF</button><button class="primary-btn" id="doneReading">Done reading</button></div>
     </section>
-
-    <footer>
-      <p>© 2026 StudyHub · Made for curious minds ✦</p>
-    </footer>
-  </main>
-
-  <dialog id="subjectDialog" class="subject-dialog">
-    <button id="closeDialog" class="close-dialog" aria-label="Close">×</button>
-    <div id="dialogContent"></div>
-  </dialog>
-
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+  <script src="notes.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
